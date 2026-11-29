@@ -1,34 +1,26 @@
 manifest:
+  defaults:
+    remote: cormoran
+    revision: main
   remotes:
     - name: cormoran
       url-base: https://github.com/cormoran
-    - name: badjeff
-      url-base: https://github.com/badjeff
     - name: caksoylar
       url-base: https://github.com/caksoylar
   projects:
-    # Dya Studio 対応の cormoran 版 ZMK (v0.3 ベース)
+    # Dya Studio 対応の cormoran 版 ZMK (公式 DYA Dash と同じ main+dya)
     - name: zmk
-      remote: cormoran
-      revision: v0.3-branch+dya
+      revision: main+dya
       import: app/west.yml
     - name: zmk-module-ble-management
-      remote: cormoran
-      revision: main
     - name: zmk-module-battery-history
-      remote: cormoran
-      revision: main
     - name: zmk-module-settings-rpc
-      remote: cormoran
-      revision: main
     - name: zmk-module-runtime-input-processor
-      remote: cormoran
-      revision: main
-    - name: zmk-pmw3610-driver
-      remote: badjeff
-      revision: zmk-0.3
+    - name: zmk-feature-custom-settings
+    # PMW3610 ドライバ (Dya Studio からセンサー設定可能)
+    - name: zmk-driver-pmw3610-with-custom-studio-rpc
     - name: zmk-rgbled-widget
       remote: caksoylar
-      revision: v0.3-branch
+      revision: main
   self:
     path: config
