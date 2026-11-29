@@ -1,4 +1,9 @@
 #include "LiNEA40.dtsi"
+#include <input/processors.dtsi>
+#include <input/processors/runtime-input-processor.dtsi>
+#include <behaviors/battery_history_request.dtsi>
+#include <dt-bindings/zmk/input_transform.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
 &default_transform {
     col-offset = <6>;
 };
@@ -12,15 +17,6 @@
         , <&gpio0 10 GPIO_ACTIVE_HIGH>  //col4-NFC2
         ;
 };
-
-/ {
-    trackball_listener {
-        compatible = "zmk,input-listener";
-        device = <&trackball>;
-
-    };
-};
-
 
 &pinctrl {
     spi0_default: spi0_default {
@@ -53,18 +49,36 @@
 
     trackball: trackball@0 {
         status = "okay";
-        compatible = "pixart,pmw3610";
+        compatible = "cormoran,pmw3610";
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&xiao_d 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; //MOT-D6
-        automouse-layer = <1>;
-        snipe-layers = <2>;
-        scroll-layers = <5>;
-        //scroll-layers = <4 5 6>;
+        cpi = <800>;
+        evt-type = <INPUT_EV_REL>;
+        x-input-code = <INPUT_REL_X>;
+        y-input-code = <INPUT_REL_Y>;
     };
 };
 
+// 速度・回転・スクロール量などは Dya Studio から実行時に調整可能
+// (mouse_runtime_input_processor / scroll_runtime_input_processor)
 &trackball_listener {
     status = "okay";
     device = <&trackball>;
+    input-processors =
+        <&mouse_runtime_input_processor>,
+        <&zip_temp_layer 4 600>;            // オートマウス: MOUSE(4) を 600ms
+
+    scroller {
+        layers = <5>;                       // SCROLL
+        input-processors =
+            <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>, //スクロール方向を逆転
+            <&zip_xy_to_scroll_mapper>,
+            <&scroll_runtime_input_processor>;
+    };
+};
+
+&zip_temp_layer {
+    require-prior-idle-ms = <200>;
+    excluded-positions = <16 17 18>;        // J K L (クリック用コンボ) ではオートマウスを解除しない
 };
