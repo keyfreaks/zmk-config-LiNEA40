@@ -18,8 +18,8 @@
 #define L_ARROW  1
 #define L_KIGOU  2
 #define L_BT     3
-#define L_MOUSE  4   // automouse-layer (LiNEA40_right.overlay)
-#define L_SCROLL 5   // scroll-layers   (LiNEA40_right.overlay)
+#define L_MOUSE  4   // オートマウス (zip_temp_layer, LiNEA40_right.overlay)
+#define L_SCROLL 5   // スクロール   (scroller, LiNEA40_right.overlay)
 #define L_NUM    6
 #define L_FUNC   7
 #define L_GEST   8
@@ -61,15 +61,8 @@
     };
 };
 
-&trackball_listener {
-    scroller {
-        layers = <L_SCROLL>;
-        input-processors =
-            <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            //スクロール方向を逆転,
-            <&zip_xy_to_scroll_mapper>;
-    };
-};
+// トラックボール (オートマウス/スクロール) の処理は
+// boards/shields/LiNEA40/LiNEA40_right.overlay に移動 (Dya Studio で実行時調整可能)
 
 / {
     combos {
