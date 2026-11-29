@@ -66,7 +66,7 @@
         layers = <L_SCROLL>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            //スクロール方向を逆転
+            //スクロール方向を逆転,
             <&zip_xy_to_scroll_mapper>;
     };
 };
@@ -129,10 +129,10 @@
             display-name = "BASE";
             sensor-bindings = <&mouse_scrl SCRL_DOWN SCRL_UP>;
             bindings = <
-            &lt L_BT Q         &kp W            &kp E            &kp R            &kp T                                              &kp Y            &kp U            &lt L_SCROLL I     &kp O            &kp P
-            &kp A            &kp S            &kp D            &kp F            &kp G                                              &kp H            &kp J            &kp K            &kp L            &lt L_NUM MINUS
-            &mt LSHIFT Z     &kp X            &kp C            &kp V            &kp B                                              &kp N            &kp M            &kp COMMA        &kp DOT          &kp FSLH
-            &mt LSHIFT ESC   &kp LALT         &kp LGUI         &lt L_ARROW BSPC   &lt L_KIGOU LANG2  &kp SPACE        &kp ENTER        &mt LCTRL LANG1                   &lt L_NUM TAB      &kp DEL          &mt RSHIFT BSPC
+&lt L_BT Q          &kp W     &kp E     &kp R          &kp T                                &kp Y        &kp U  &lt L_SCROLL I  &kp O    &kp P
+&kp A               &kp S     &kp D     &kp F          &kp G                                &kp H        &kp J  &kp K           &kp L    &lt L_NUM MINUS
+&mt LSHIFT Z        &kp X     &kp C     &kp V          &kp B                                &kp N        &kp M  &kp COMMA       &kp DOT  &kp FSLH
+&mt RC(LSHIFT) ESC  &kp LALT  &kp LGUI  &kp BACKSPACE  &lt 1 LANG2  &kp SPACE    &kp ENTER  &lt 2 LANG1         &lt L_NUM TAB   &kp DEL  &mt RSHIFT BSPC
             >;
         };
 
@@ -140,10 +140,10 @@
             display-name = "ARROW";
             sensor-bindings = <&inc_dec_kp DOWN_ARROW UP_ARROW>;
             bindings = <
-            &kp ESC         &kp PG_UP       &kp UP          &kp PG_DN       &kp TAB                                         &trans          &kp KP_N7       &kp KP_N8       &kp KP_N9       &trans
-            &kp HOME        &kp LEFT        &kp DOWN        &kp RIGHT       &kp END                                         &trans          &kp KP_N4       &kp KP_N5       &kp KP_N6       &kp KP_MINUS
-            &trans          &kp LG(LS(N3))  &kp LG(LS(N4))  &kp LG(LS(N5))  &trans                                          &kp KP_N0       &kp KP_N1       &kp KP_N2       &kp KP_N3       &kp KP_SLASH
-            &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans                          &kp LC(K)       &trans          &trans
+&kp ESC   &kp PG_UP       &kp UP          &kp PG_DN       &kp TAB                    &trans     &kp KP_N7  &kp KP_N8  &kp KP_N9  &trans
+&kp HOME  &kp LEFT        &kp DOWN        &kp RIGHT       &kp END                    &trans     &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MINUS
+&trans    &kp LG(LS(N3))  &kp LG(LS(N4))  &kp LG(LS(N5))  &trans                     &kp KP_N0  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_SLASH
+&trans    &trans          &trans          &trans          &trans   &trans    &trans  &trans                &kp LC(K)  &trans     &trans
             >;
         };
 
@@ -151,10 +151,10 @@
             display-name = "KIGOU";
             sensor-bindings = <&re_kp C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
-            &kp SQT    &kp DQT    &kp EQUAL  &kp FSLH   &kp TILDE                        &kp BSLH   &kp UNDER  &kp LPAR   &kp RPAR   &kp PRCNT
-            &kp AT     &kp STAR   &kp DLLR   &kp PIPE   &kp GRAVE                        &kp HASH   &kp STAR   &kp LBKT   &kp RBKT   &kp SEMI
-            &kp PLUS   &kp PLUS   &kp COLON  &kp CARET  &kp EXCL                         &kp AMPS   &kp MINUS  &kp LT     &kp GT     &kp QMARK
-            &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans                &trans     &trans     &trans
+&kp SQT   &kp DQT   &kp EQUAL  &kp FSLH   &kp TILDE                    &kp BSLH  &kp UNDER  &kp LPAR  &kp RPAR  &kp PRCNT
+&kp AT    &kp STAR  &kp DLLR   &kp PIPE   &kp GRAVE                    &kp HASH  &kp STAR   &kp LBKT  &kp RBKT  &kp SEMI
+&kp PLUS  &kp PLUS  &kp COLON  &kp CARET  &kp EXCL                     &kp AMPS  &kp MINUS  &kp LT    &kp GT    &kp QMARK
+&trans    &trans    &trans     &trans     &trans     &trans    &trans  &trans               &trans    &trans    &trans
             >;
         };
 
@@ -162,60 +162,60 @@
             display-name = "BT";
             sensor-bindings = <&inc_dec_kp RIGHT_ARROW LEFT_ARROW>;
             bindings = <
-            &trans          &trans          &trans          &trans          &trans                                          &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4
-            &trans          &studio_unlock  &trans          &trans          &trans                                          &trans          &trans          &trans          &trans          &trans
-            &trans          &trans          &trans          &trans          &studio_unlock                                  &trans          &trans          &trans          &trans          &bt BT_CLR
-            &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans                          &trans          &bootloader     &bt BT_CLR_ALL
+&trans  &trans          &trans  &trans  &trans                            &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
+&trans  &studio_unlock  &trans  &trans  &trans                            &trans        &trans        &trans        &trans        &trans
+&trans  &trans          &trans  &trans  &studio_unlock                    &trans        &trans        &trans        &trans        &bt BT_CLR
+&trans  &trans          &trans  &trans  &trans          &trans    &trans  &trans                      &trans        &bootloader   &bt BT_CLR_ALL
             >;
         };
 
         mouse {
             display-name = "MOUSE";
             bindings = <
-            &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans
-            &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans
-            &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans
-            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans          &trans  &trans  &trans
             >;
         };
 
         scroll {
             display-name = "SCROLL";
             bindings = <
-            &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans
-            &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans
-            &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans
-            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans          &trans  &trans  &trans
             >;
         };
 
         num {
             display-name = "NUM";
             bindings = <
-            &kp MINUS         &kp KP_N7         &kp KP_N8         &kp KP_N9         &kp PLUS                                              &kp CARET         &kp AMPS          &kp TILDE         &kp LPAR          &kp RPAR
-            &kp FSLH          &kp KP_N4         &kp KP_N5         &kp KP_N6         &kp STAR                                              &kp EXCL          &kp AT            &kp HASH          &kp DLLR          &kp PRCNT
-            &mt LSHIFT KP_N0  &kp KP_N1         &kp KP_N2         &kp KP_N3         &kp DOT                                               &kp LBKT          &kp RBKT          &kp LBRC          &kp RBRC          &kp BSLH
-            &trans            &trans            &trans            &kp DEL           &trans            &kp LG(SPACE)     &trans            &trans                              &kp EQUAL         &trans            &kp PIPE
+&kp MINUS         &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp PLUS                           &kp CARET  &kp AMPS  &kp TILDE  &kp LPAR  &kp RPAR
+&kp FSLH          &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp STAR                           &kp EXCL   &kp AT    &kp HASH   &kp DLLR  &kp PRCNT
+&mt LSHIFT KP_N0  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp DOT                            &kp LBKT   &kp RBKT  &kp LBRC   &kp RBRC  &kp BSLH
+&trans            &trans     &trans     &kp DEL    &trans    &kp LG(SPACE)    &trans  &trans               &kp EQUAL  &trans    &kp PIPE
             >;
         };
 
         func {
             display-name = "FUNC";
             bindings = <
-            &trans   &trans   &trans   &trans   &trans                     &kp F1   &kp F2   &kp F3   &kp F4   &kp F5
-            &trans   &trans   &trans   &trans   &trans                     &kp F6   &kp F7   &kp F8   &kp F9   &kp F10
-            &trans   &trans   &trans   &trans   &trans                     &trans   &trans   &trans   &trans   &kp F11
-            &trans   &trans   &trans   &trans   &trans   &trans   &trans   &trans            &trans   &trans   &kp F12
+&trans  &trans  &trans  &trans  &trans                    &kp F1  &kp F2  &kp F3  &kp F4  &kp F5
+&trans  &trans  &trans  &trans  &trans                    &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &kp F11
+&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans          &trans  &trans  &kp F12
             >;
         };
 
         gest {
             display-name = "GEST";
             bindings = <
-            &trans         &trans         &trans         &trans         &trans                                       &kp LG(W)      &kp LG(LBKT)   &kp LC(UP)     &kp LG(RBKT)   &trans
-            &trans         &trans         &trans         &trans         &trans                                       &trans         &kp LC(LEFT)   &kp LC(DOWN)   &kp LC(RIGHT)  &trans
-            &trans         &trans         &trans         &trans         &trans                                       &trans         &trans         &trans         &trans         &trans
-            &trans         &trans         &trans         &trans         &trans         &trans         &trans         &trans                        &trans         &trans         &trans
+&trans  &trans  &trans  &trans  &trans                    &kp LG(W)  &kp LG(LBKT)  &kp LC(UP)    &kp LG(RBKT)   &trans
+&trans  &trans  &trans  &trans  &trans                    &trans     &kp LC(LEFT)  &kp LC(DOWN)  &kp LC(RIGHT)  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans     &trans        &trans        &trans         &trans
+&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                   &trans        &trans         &trans
             >;
         };
     };
